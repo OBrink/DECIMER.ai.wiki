@@ -82,7 +82,7 @@ DECIMER Web uses the process control system [Supervisor](http://supervisord.org/
 
 #### 2. Modify socket client configuration
 
-After following step 1), the number of socket servers that are launched with the container has been modified. The only thing that is left to do now is to make sure that the web app online sends requests to the socket servers that are actually running. The scripts 'decimer_segmentation_client.py', 'decimer_predictor_client.py' and 'stout_predictor_client.py' in DECIMER_Web/app/Python/ send requests to the socket servers. Simply modify the variable 'num_ports' in the main() function of all three scripts according to the number of corresponding socket servers/open ports. In the example above, where there is one socket server per model type, num_ports should have the value 1 in all three client scripts.
+After following step 1), the number of socket servers that are launched with the container has been modified. The only thing that is left to do now is to make sure that the web app online sends requests to the socket servers that are actually running. The scripts **decimer_segmentation_client.py**, **decimer_predictor_client.py** and **stout_predictor_client.py** in DECIMER_Web/app/Python/ send requests to the socket servers. **Simply modify the variable 'num_ports' in the main() function of all three scripts according to the number of corresponding socket servers/open ports.** In the example above, where there is one socket server per model type, num_ports should have the value 1 in all three client scripts.
 
 
 ## How to remove the limitation of 10 pages and 20 structures when running DECIMER Web locally
