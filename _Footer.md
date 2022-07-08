@@ -1,0 +1,1 @@
+[<img src="https://github.com/Kohulan/DECIMER-Image-to-SMILES/raw/master/assets/DECIMER.gif" width="500" align="middle">](https://decimer.ai)
