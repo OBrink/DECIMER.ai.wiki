@@ -129,6 +129,10 @@ _Please be aware that loading a lot of molecular editor windows may make your br
         </div>
     @endif
     ```
+    - Delete line 187:
+    `@if ($key < 21)`
+    - Delete line 204
+    `@endif`
     - Delete line 212:
     `@if ($key < 21)`
     - Delete lines 233-234:
