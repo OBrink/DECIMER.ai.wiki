@@ -99,12 +99,20 @@ After following step 1), the number of socket servers that are launched with the
     - This will make sure that all pages from the pdf are converted to images and processed by DECIMER Segmentation
 - **Remove limit of structures processed using DECIMER V2 OCSR in the DecimerController:**
     - Open DECIMER_Web/app/http/DecimerController.php
-    - Comment out line 25-28:
+    - Comment out lines 26-28:
     ```
-    // $num_structures = count($structure_depiction_img_paths);
     // if ($num_structures > 20){
     //     $structure_depiction_img_paths = array_slice($structure_depiction_img_paths, 0, 20);
     //    }
+    ```
+    - Comment out lines 41-46:
+    ```
+    // if ($num_structures > 20){
+        //     for ($i = 0; $i < $num_structures - 20; ++$i){
+        //         array_push($smiles_array, "");
+        //     }
+        //     $num_structures = 20;
+        // }
     ```
 - **Delete warnings and make sure everything is presented:**
     - Open DECIMER_Web/ressources/views/index.blade.php
