@@ -129,6 +129,13 @@ _Please be aware that loading a lot of molecular editor windows may make your br
         </div>
     @endif
     ```
+    - Delete line 212:
+    `@if ($key < 21)`
+    - Delete lines 233-234:
+    ```
+    @else
+        <strong>The image has not been processed.</strong> </br>
+    ```
     - Delete line 240:
     `@if ($key < 21)`
     - Delete lines 246-253:
