@@ -19,7 +19,7 @@ docker-compose up --build -d
 - Refresh the webpage. Now, DECIMER_Web is running locally on your machine. Have fun!
 
 ## How to scale down the hardware requirements when running DECIMER_Web locally
-When the Docker container is launched, it consumes approximately 20 GB of RAM. This is due to multiple instances of the deep learning models constantly being loaded into memory. When a user uploads a file, the models don't need to be loaded first and the user gets the results much quicker. When multiple people access decimer.ai simultaneously, the workload can be distributed over multiple instances and the app does not slow down. 
+When the default version of the Docker container is launched, it consumes approximately 20 GB of RAM. This is due to multiple instances of the deep learning models constantly being loaded into memory. When a user uploads a file, the models don't need to be loaded first and the user gets the results much quicker. When multiple people access decimer.ai simultaneously, the workload can be distributed over multiple instances and the app does not slow down. 
 
 The above-mentioned multiple pre-loaded model instances are implemented using Python's socket module. Each model instance is handled by a socket server. When the web application processes a file, it sends a request to one of the available socket servers which then processes the given input data with the preloaded model and sends back the result.
 
@@ -30,7 +30,55 @@ By default, the following amount of socket servers with preloaded models is laun
 
 For the container that runs on decimer.ai, this makes sense to enable a good user experience and fast processing times when multiple people access decimer.ai at the same time. For someone who runs it locally, this may not make sense at all.
 
-TODO
+### How to modify the number of preloaded model instances?
+1. Modify Supervisor configuration
+
+DECIMER Web uses the process control system [Supervisor](http://supervisord.org/) to automatically launch the socket servers. *Supervisor* launches processes, generates logs and automatically restarts them if something goes wrong.
+- Open DECIMER_Web/docker/app/supervisor.conf
+
+    For every process that is taken care of by supervisor, there is an entry like:
+    ```
+    [program:segmentation_socket_server_23456]
+    command=python3 /var/www/app/app/Python/decimer_segmentation_server.py 23456
+    autostart=true
+    autorestart=true
+    redirect_stderr=true
+    stdout_logfile=/var/www/app/storage/logs/segmentation_socket_server_23456.log
+    ```
+    This entry is responsible for a process called 'segmentation_socket_server_23456' being started when launching the app. The command for starting it is specified as well as location of the log and parameters that determine that it is automatically started and restarted when it crashes. The script 'decimer_segmentation_server.py' launches a socket server with a preloaded instance of the DECIMER Segmentation model. It accepts a port number to list on. In this specific case, the socket server listens to port 23456.
+
+    There are similar entries that launch socket servers with the preloaded DECIMER V2 OSCR models by running 'decimer_predictor_server.py $PORT' or the STOUT V2 models by running the script 'stout_predictor_server.py $PORT'. **Remove the entries that correspond to processes that you do not want start**.
+
+    For example, if you want to run DECIMER_Web with only one instance of each model, you should only keep the following entries and delete all other entries that launch one of the above-mentioned socket servers:
+    ```
+    [program:segmentation_socket_server_23456]
+    command=python3 /var/www/app/app/Python/decimer_segmentation_server.py 23456
+    autostart=true
+    autorestart=true
+    redirect_stderr=true
+    stdout_logfile=/var/www/app/storage/logs/segmentation_socket_server_23456.log
+    
+    [program:ocsr_socket_server_65432]
+    command=python3 /var/www/app/app/Python/decimer_predictor_server.py 65432
+    autostart=true
+    autorestart=true
+    redirect_stderr=true
+    stdout_logfile=/var/www/app/storage/logs/ocsr_socket_server_65432.log
+
+    [program:stout_socket_server_12345]
+    command=python3 /var/www/app/app/Python/stout_predictor_server.py 12345
+    autostart=true
+    autorestart=true
+    redirect_stderr=true
+    stdout_logfile=/var/www/app/storage/logs/stout_socket_server_12345.log
+    ```
+
+
+        - The ports for the segmentation sockets start at 23456.
+        - The ports for the OCSR sockets start at 65432.
+        - The ports for the STOUT sockets start at 12345.
+        - ** If you add more sockets start with these ports and increment. For example, if the first OCSR socket server listens to port 65432, then the second one should listen to 65433, the third one to 65434 etc...**
+
 
 ## How to remove the limitation of 10 pages and 20 structures when running DECIMER Web locally
 TODO
