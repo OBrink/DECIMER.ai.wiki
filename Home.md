@@ -86,7 +86,53 @@ After following step 1), the number of socket servers that are launched with the
 
 
 ## How to remove the limitation of 10 pages and 20 structures when running DECIMER Web locally
-TODO
+
+- **Remove limit for pdf -> image conversion:**
+    - Open DECIMER_Web/app/Python/convert_pdf_to_images.py
+    - In line 30: set "last_page" argument to "None"
+    - The convert_from_path command should look like this:
+    ```
+    page_images = convert_from_path(full_pdf_path,
+                                    300,
+                                    last_page=None)
+    ```
+    - This will make sure that all pages from the pdf are converted to images and processed by DECIMER Segmentation
+- **Remove limit of structures processed using DECIMER V2 OCSR in the DecimerController:**
+    - Open DECIMER_Web/app/http/DecimerController.php
+    - Comment out line 25-28:
+    ```
+    // $num_structures = count($structure_depiction_img_paths);
+    // if ($num_structures > 20){
+    //     $structure_depiction_img_paths = array_slice($structure_depiction_img_paths, 0, 20);
+    //    }
+    ```
+- **Delete warnings and make sure everything is presented:**
+    - Open DECIMER_Web/ressources/views/index.blade.php
+    - Delete lines 169-176:
+    ```
+    @if (count($structure_img_paths_array) > 20)
+        <div class="text-xl mb-3 text-red-800">
+            <strong>Warning:</strong> It appears like you uploaded more than 20 chemical
+            structure depictions (or we detected more than 20 structures in your uploaded
+            document). Only the first 20 structures are processed. Please host your own
+            version of this application if you want to process a large amounts of data.
+        </div>
+    @endif
+    ```
+    - Delete line 240:
+    `@if ($key < 21)`
+    - Delete lines 246-253:
+    ```
+    @else
+        <div class="text-xl mb-3 text-red-800">
+            <strong>Warning:</strong> It appears like you uploaded more than 20 chemical
+            structure depictions (or we detected more than 20 structures in your uploaded
+            document). Only the first 20 structures are processed. Please host your own
+            version of this application if you want to process a large amounts of data.
+        </div>
+    @endif
+    ```
+
 
 # DECIMER.AI is powered by
 [<img src="https://raw.githubusercontent.com/OBrink/DECIMER_Web/main/logos/DECIMER_Segmentation_logo.png" alt="drawing" width="250"/>](https://github.com/Kohulan/DECIMER-Image-Segmentation)
