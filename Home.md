@@ -80,7 +80,7 @@ DECIMER Web uses the process control system [Supervisor](http://supervisord.org/
     - **If you add more sockets start with these ports and increment. For example, if the first OCSR socket server listens to port 65432, then the second one should listen to 65433, the third one to 65434 etc...**
     - When you launch the app for the first time, the first one of these processes will download the model automatically. To avoid multiple processes trying to do that at the same time (which does not work), the second socket should only be launched after a few minutes (in the default configuration, we added "sleep 120&&" in the command).
 
-#### 2. Modify socket client configuration
+    #### 2. Modify socket client configuration
 
     - After following step 1), the number of socket servers that are launched with the container has been modified. The only thing that is left to do now is to make sure that the web app online sends requests to the socket servers that are actually running. The scripts 'decimer_segmentation_client.py', 'decimer_predictor_client.py' and 'stout_predictor_client.py' in DECIMER_Web/app/Python/ send requests to the socket servers. Simply modify the variable 'num_ports' in the main() function of all three scripts according to the number of corresponding socket servers/open ports. In the example above, where there is one socket server per model type, num_ports should have the value 1 in all three client scripts.
 
