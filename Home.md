@@ -19,6 +19,17 @@ docker-compose up --build -d
 - Refresh the webpage. Now, DECIMER_Web is running locally on your machine. Have fun!
 
 ## How to scale down the hardware requirements when running DECIMER_Web locally
+When the Docker container is launched, it consumes approximately 20 GB of RAM. This is due to multiple instances of the deep learning models constantly being loaded into memory. When a user uploads a file, the models don't need to be loaded first and the user gets the results much quicker. When multiple people access decimer.ai simultaneously, the workload can be distributed over multiple instances and the app does not slow down. 
+
+The above-mentioned multiple pre-loaded model instances are implemented using Python's socket module. Each model instance is handled by a socket server. When the web application processes a file, it sends a request to one of the available socket servers which then processes the given input data with the preloaded model and sends back the result.
+
+By default, the following amount of socket servers with preloaded models is launched:
+- 5 servers with the preloaded DECIMER V2 OCSR model 
+- 8 servers with the preloaded DECIMER Segmentation model
+- 4 servers with the preloaded STOUT V2 model
+
+For the container that runs on decimer.ai, this makes sense to enable a good user experience and fast processing times when multiple people access decimer.ai at the same time. For someone who runs it locally, this may not make sense at all.
+
 TODO
 
 ## How to remove the limitation of 10 pages and 20 structures when running DECIMER Web locally
