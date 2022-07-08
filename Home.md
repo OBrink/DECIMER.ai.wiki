@@ -87,6 +87,8 @@ After following step 1), the number of socket servers that are launched with the
 
 ## How to remove the limitation of 10 pages and 20 structures when running DECIMER Web locally
 
+_Please be aware that loading a lot of molecular editor windows may make your browser crash._
+
 - **Remove limit for pdf -> image conversion:**
     - Open DECIMER_Web/app/Python/convert_pdf_to_images.py
     - In line 30: set "last_page" argument to "None"
