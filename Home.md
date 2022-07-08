@@ -77,7 +77,7 @@ DECIMER Web uses the process control system [Supervisor](http://supervisord.org/
     - The ports for the segmentation sockets start at 23456.
     - The ports for the OCSR sockets start at 65432.
     - The ports for the STOUT sockets start at 12345.
-    - ** If you add more sockets start with these ports and increment. For example, if the first OCSR socket server listens to port 65432, then the second one should listen to 65433, the third one to 65434 etc...**
+    - **If you add more sockets start with these ports and increment. For example, if the first OCSR socket server listens to port 65432, then the second one should listen to 65433, the third one to 65434 etc...**
 
 
 ## How to remove the limitation of 10 pages and 20 structures when running DECIMER Web locally
