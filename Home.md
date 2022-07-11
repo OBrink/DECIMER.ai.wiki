@@ -100,7 +100,7 @@ _Please be aware that loading a lot of molecular editor windows may make your br
     ```
     - This will make sure that all pages from the pdf are converted to images and processed by DECIMER Segmentation
 - **Remove limit of structures processed using DECIMER V2 OCSR in the DecimerController:**
-    - Open DECIMER_Web/app/http/DecimerController.php
+    - Open DECIMER_Web/app/Http/Controllers/DecimerController.php
     - Comment out lines 26-28:
     ```
     // if ($num_structures > 20){
@@ -117,7 +117,7 @@ _Please be aware that loading a lot of molecular editor windows may make your br
         // }
     ```
 - **Delete warnings and make sure everything is presented:**
-    - Open DECIMER_Web/ressources/views/index.blade.php
+    - Open DECIMER_Web/resources/views/index.blade.php
     - Delete lines 169-176:
     ```
     @if (count($structure_img_paths_array) > 20)
