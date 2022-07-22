@@ -118,7 +118,13 @@ _Please be aware that loading a lot of molecular editor windows may make your br
     ```
 - **Delete warnings and make sure everything is presented:**
     - Open DECIMER_Web/resources/views/index.blade.php
-    - Delete lines 169-176:
+    - Delete lines 160-162:
+    ```
+    if ($num_ketcher_frames > 20) {
+        $num_ketcher_frames = 20;
+    }
+      ```
+    - Delete lines 231-238:
     ```
     @if (count($structure_img_paths_array) > 20)
         <div class="text-xl mb-3 text-red-800">
@@ -129,20 +135,21 @@ _Please be aware that loading a lot of molecular editor windows may make your br
         </div>
     @endif
     ```
-    - Delete line 187:
-    `@if ($key < 21)`
-    - Delete line 204
+    - Delete line 258:
+    `@if ($key < 20)`
+    - Delete line 285
     `@endif`
-    - Delete line 212:
-    `@if ($key < 21)`
-    - Delete lines 233-234:
+    - Delete line 292:
+    `@if ($key < 20)`
+    - Delete lines 314-316:
     ```
     @else
         <strong>The image has not been processed.</strong> </br>
+    @endif
     ```
-    - Delete line 240:
-    `@if ($key < 21)`
-    - Delete lines 246-253:
+    - Delete line 322:
+    `@if ($key < 20)`
+    - Delete lines 327-334:
     ```
     @else
         <div class="text-xl mb-3 text-red-800">
@@ -153,6 +160,15 @@ _Please be aware that loading a lot of molecular editor windows may make your br
         </div>
     @endif
     ```
+    - Open DECIMER_Web/resources/views/default.blade.php
+    - Delete lines 51-53
+    if ($num_ketcher_frames > 20) {								 
+         $num_ketcher_frames = 20;
+    }
+    - Delete lines 73-75
+    if ($num_ketcher_frames > 20) {								 
+         $num_ketcher_frames = 20;
+    }
 
 
 # DECIMER.AI is powered by
