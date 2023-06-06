@@ -123,7 +123,7 @@ _Please be aware that loading a lot of molecular editor windows may make your br
     if ($num_ketcher_frames > 20) {
         $num_ketcher_frames = 20;
     }
-      ```
+    ```
     - Delete lines 231-238:
     ```
     @if (count($structure_img_paths_array) > 20)
@@ -135,6 +135,7 @@ _Please be aware that loading a lot of molecular editor windows may make your br
         </div>
     @endif
     ```
+
     - Delete line 258:
     `@if ($key < 20)`
     - Delete line 285
@@ -162,13 +163,17 @@ _Please be aware that loading a lot of molecular editor windows may make your br
     ```
     - Open DECIMER_Web/resources/views/default.blade.php
     - Delete lines 51-53
-    if ($num_ketcher_frames > 20) {								 
+    ```
+    if ($num_ketcher_frames > 20) {								 `
          $num_ketcher_frames = 20;
     }
+    ```
     - Delete lines 73-75
-    if ($num_ketcher_frames > 20) {								 
+    ```
+    if ($num_ketcher_frames > 20) {								 `
          $num_ketcher_frames = 20;
     }
+    ```
 
 
 # DECIMER.AI is powered by
@@ -180,7 +185,7 @@ _Please be aware that loading a lot of molecular editor windows may make your br
 - This project is licensed under the MIT License - see the [LICENSE](https://raw.githubusercontent.com/Kohulan/DECIMER-Image_Transformer/master/LICENSE?token=AHKLIF3EULMCUKCFUHIPBMDARSMDO) file for details
 
 ## Citation
-
+- DECIMER.ai - An open platform for automated optical chemical structure identification, segmentation and recognition in scientific publications: Rajan, K., Brinkhaus, H. O., Agea, M. I., Zielesny, A., Steinbeck, C. ChemRxiv, (2023).
 - DECIMER: towards deep learning for chemical image recognition: Rajan, K., Zielesny, A., Steinbeck, C. J Cheminform, 12, 65 (2020).
 - DECIMER-Segmentation: Automated extraction of chemical structure depictions from scientific literature: Rajan, K., Brinkhaus, H.O., Sorokina, M. et al. J Cheminform, 13, 20 (2021).
 - DECIMER 1.0: deep learning for chemical image recognition using transformers: Rajan, K., Zielesny, A., Steinbeck, C. J Cheminform, 13, 61 (2021).
