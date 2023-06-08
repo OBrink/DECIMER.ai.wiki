@@ -24,8 +24,9 @@ When the default version of the Docker container is launched, it consumes approx
 The above-mentioned multiple pre-loaded model instances are implemented using Python's socket module. Each model instance is handled by a socket server. When the web application processes a file, it sends a request to one of the available socket servers which then processes the given input data with the preloaded model and sends back the result.
 
 By default, the following amount of socket servers with preloaded models is launched:
-- 5 servers with the preloaded DECIMER V2 OCSR model 
-- 8 servers with the preloaded DECIMER Segmentation model
+- 3 servers with the preloaded DECIMER Image Classifier
+- 3 servers with the preloaded DECIMER Image Transformer (OCSR) model 
+- 6 servers with the preloaded DECIMER Segmentation model
 - 4 servers with the preloaded STOUT V2 model
 
 For the container that runs on decimer.ai, this makes sense to enable a good user experience and fast processing times when multiple people access decimer.ai at the same time. For someone who runs it locally, this may not make sense at all.
@@ -47,7 +48,7 @@ DECIMER Web uses the process control system [Supervisor](http://supervisord.org/
     ```
     This entry is responsible for a process called 'segmentation_socket_server_23456' being started when launching the app. The command for starting it is specified as well as location of the log and parameters that determine that it is automatically started and restarted when it crashes. The script 'decimer_segmentation_server.py' launches a socket server with a preloaded instance of the DECIMER Segmentation model. It accepts a port number as an argument. In this specific case, the socket server listens to port 23456.
 
-    There are similar entries that launch socket servers with the preloaded DECIMER V2 OSCR models by running 'decimer_predictor_server.py $PORT' or the STOUT V2 models by running the script 'stout_predictor_server.py $PORT'. **Remove the entries that correspond to processes that you do not want start**.
+    There are similar entries that launch socket servers with the preloaded DECIMER Image Transformer OSCR models by running 'decimer_predictor_server.py $PORT' or the STOUT V2 models by running the script 'stout_predictor_server.py $PORT' (+ similar entries for the DECIMER IMage Lassifier). **Remove the entries that correspond to processes that you do not want start**.
 
     For example, if you want to run DECIMER_Web with only one instance of each model (this configuration requires 4 GB of memory), you should only keep the following entries and delete all other entries that launch one of the above-mentioned socket servers:
     ```
@@ -71,18 +72,27 @@ DECIMER Web uses the process control system [Supervisor](http://supervisord.org/
     autorestart=true
     redirect_stderr=true
     stdout_logfile=/var/www/app/storage/logs/stout_socket_server_12345.log
+
+    [program:decimer_classifier_socket_server_11111]
+    command=/bin/bash -c "python3 /var/www/app/app/Python/decimer_classifier_server.py 11111"
+    autostart=true
+    autorestart=true
+    redirect_stderr=true
+    stdout_logfile=/var/www/app/storage/logs/decimer_classifier_server_11111.log
     ```
+
     To run DECIMER_Web with this configuration, you need to define the ports in the right way:
 
     - The ports for the segmentation sockets start at 23456.
     - The ports for the OCSR sockets start at 65432.
     - The ports for the STOUT sockets start at 12345.
+    - The ports for the Image Classifier start at 11111.
     - **If you add more sockets start with these ports and increment. For example, if the first OCSR socket server listens to port 65432, then the second one should listen to 65433, the third one to 65434 etc...**
     - When you launch the app for the first time, the first one of these processes will download the model automatically. To avoid multiple processes trying to do that at the same time (which does not work), the second socket should only be launched after a few minutes (in the default configuration, we added "sleep 120&&" in the command).
 
 #### 2. Modify socket client configuration
 
-After following step 1), the number of socket servers that are launched with the container has been modified. The only thing that is left to do now is to make sure that the web app online sends requests to the socket servers that are actually running. The scripts **decimer_segmentation_client.py**, **decimer_predictor_client.py** and **stout_predictor_client.py** in DECIMER_Web/app/Python/ send requests to the socket servers. **Simply modify the variable 'num_ports' in the main() function of all three scripts according to the number of corresponding socket servers/open ports.** In the example above, where there is one socket server per model type, num_ports should have the value 1 in all three client scripts.
+After following step 1), the number of socket servers that are launched with the container has been modified. The only thing that is left to do now is to make sure that the web app online sends requests to the socket servers that are actually running. The scripts **decimer_segmentation_client.py**, **decimer_predictor_client.py**, **decimer_classifier_client.py** and **stout_predictor_client.py** in DECIMER_Web/app/Python/ send requests to the socket servers. **Simply modify the variable 'num_ports' in the main() function of all three scripts according to the number of corresponding socket servers/open ports.** In the example above, where there is one socket server per model type, num_ports should have the value 1 in all three client scripts.
 
 
 ## How to remove the limitation of 10 pages and 20 structures when running DECIMER Web locally
