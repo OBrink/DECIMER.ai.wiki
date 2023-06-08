@@ -50,7 +50,7 @@ DECIMER Web uses the process control system [Supervisor](http://supervisord.org/
 
     There are similar entries that launch socket servers with the preloaded DECIMER Image Transformer OSCR models by running 'decimer_predictor_server.py $PORT' or the STOUT V2 models by running the script 'stout_predictor_server.py $PORT' (+ similar entries for the DECIMER IMage Lassifier). **Remove the entries that correspond to processes that you do not want start**.
 
-    For example, if you want to run DECIMER_Web with only one instance of each model (this configuration requires 4 GB of memory), you should only keep the following entries and delete all other entries that launch one of the above-mentioned socket servers:
+    For example, if you want to run DECIMER_Web with only one instance of each model (this configuration requires 9 GB of memory), you should only keep the following entries and delete all other entries that launch one of the above-mentioned socket servers:
     ```
     [program:segmentation_socket_server_23456]
     command=python3 /var/www/app/app/Python/decimer_segmentation_server.py 23456
