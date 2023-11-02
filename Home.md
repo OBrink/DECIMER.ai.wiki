@@ -94,6 +94,27 @@ DECIMER Web uses the process control system [Supervisor](http://supervisord.org/
 
 After following step 1), the number of socket servers that are launched with the container has been modified. The only thing that is left to do now is to make sure that the web app online sends requests to the socket servers that are actually running. The scripts **decimer_segmentation_client.py**, **decimer_predictor_client.py**, **decimer_classifier_client.py** and **stout_predictor_client.py** in DECIMER_Web/app/Python/ send requests to the socket servers. **Simply modify the variable 'num_ports' in the main() function of all three scripts according to the number of corresponding socket servers/open ports.** In the example above, where there is one socket server per model type, num_ports should have the value 1 in all three client scripts.
 
+## How to change the port of the application
+
+In the docker-compose configuration file (docker-compose.yml), the nginx port configuration is defined as follows:
+
+```
+(...)
+nginx:
+        image: nginx:alpine
+        ports:
+            - "${APP_PORT:-80}:80"
+(...)
+```
+
+`${APP_PORT:-80}:80` means that the host port which is defined by the environment variable `APP_PORT` is mapped to the port 80 in the container. If APP_PORT is not set, 80 is used as a default option (that's what `{APP_PORT:-80}` means).
+
+There are multiple ways to set the port (in this example, we set it to 8080):
+        1) Set the environment variable directly: `APP_PORT=8080 docker-compose up -d`.
+        2) Set the environment variable in the `.env` file: Just add a line that states `APP_PORT=8080`.
+        3) Directly define the port in docker-compose.yml: Replace `- "${APP_PORT:-80}:80"` with `- "8080:80"`.
+
+
 
 ## How to remove the limitation of 10 pages and 20 structures when running DECIMER Web locally
 
